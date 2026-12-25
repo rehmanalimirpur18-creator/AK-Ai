@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AK-RAPPER48 STUDIO AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#050505;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:18px;
+ text-align:center;
+ background:#101010;
+ border-bottom:1px solid #b99a45;
+}
+.logo{
+ color:#e5c15b;
+ font-size:24px;
+ font-weight:bold;
+}
+header p{color:#aaa;font-size:12px}
+.container{
+ max-width:750px;
+ margin:auto;
+ padding:15px;
+}
+.settings{
+ background:#111;
+ padding:14px;
+ border:1px solid #393020;
+ border-radius:10px;
+}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ margin:6px 0;
+ background:#080808;
+ border:1px solid #555;
+ color:white;
+ border-radius:7px;
+}
+button{
+ padding:11px 15px;
+ background:#c6a64d;
+ color:#080808;
+ border:0;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px 2px;
+}
+button.secondary{
+ background:#252525;
+ color:white;
+ border:1px solid #555;
+}
+#chat{
+ height:52vh;
+ min-height:300px;
+ overflow-y:auto;
+ background:#0d0d0d;
+ border:1px solid #333;
+ border-radius:10px;
+ margin:14px 0;
+ padding:12px;
+}
+.msg{
+ padding:12px;
+ margin:9px 0;
+ border-radius:8px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ line-height:1.5;
+}
+.user{background:#292315}
+.ai{background:#172019;border:1px solid #35452d}
+.label{
+ color:#e5c15b;
+ font-size:12px;
+ font-weight:bold;
+ margin-bottom:5px;
+}
+.composer{
+ display:flex;
+ gap:7px;
+ align-items:stretch;
+}
+.composer textarea{
+ resize:vertical;
+ min-height:55px;
+}
+.composer button{min-width:75px}
+.status{
+ color:#aaa;
+ font-size:12px;
+ margin-top:10px;
+}
+footer{
+ text-align:center;
+ color:#777;
+ padding:20px;
+ font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">AK-RAPPER48 AI</div>
+ <p>AK-RAPPER48 STUDIO PRESENTS</p>
+</header>
+
+<div class="container">
+
+ <div class="settings">
+  <h3 style="color:#e5c15b">AI SETTINGS</h3>
+
+  <input
+   id="apiKey"
+   type="password"
+   placeholder=""
+   autocomplete="off"
+  >
+
+  <select id="model">
+   <option value="llama-3.3-70b-versatile">
+    Llama 3.3 70B
+   </option>
+   <option value="llama-3.1-8b-instant">
+    Llama 3.1 8B Instant
+   </option>
+  </select>
+
+  <button onclick="testConnection()">
+   TEST API
+  </button>
+
+  <button class="secondary" onclick="clearChat()">
+   CLEAR CHAT
+  </button>
+
+  <div class="status" id="status">
+   Status: Waiting for API key
+  </div>
+ </div>
+
+ <div id="chat">
+  <div class="msg ai">
+   <div class="label">AK-RAPPER48 AI</div>
+   Assalam-o-Alaikum! Welcome to AK-RAPPER48 STUDIO AI.
+   How can I help you today?
+  </div>
+ </div>
+
+ <div class="composer">
+  <textarea id="prompt"
+   placeholder="Write your message..."
+   onkeydown="handleKey(event)"></textarea>
+
+  <button id="sendBtn" onclick="sendMessage()">
+   SEND
+  </button>
+ </div>
+
+ <button class="secondary" onclick="copyLast()">
+  COPY LAST ANSWER
+ </button>
+
+</div>
+
+<footer>
+ AK-RAPPER48 STUDIO — AJK
+<br>
+Founder & Creator: Rehman Ali
+</footer>
+
+<script>
+"use strict";
+
+const API_URL =
+"https://api.groq.com/openai/v1/chat/completions";
+
+let history = [];
+let lastAnswer = "";
+
+function status(message){
+ document.getElementById("status").textContent =
+ "Status: " + message;
+}
+
+function addMessage(type,text){
+ const chat = document.getElementById("chat");
+ const box = document.createElement("div");
+
+ box.className = "msg " + type;
+
+ const label = document.createElement("div");
+ label.className = "label";
+ label.textContent =
+ type === "user" ? "YOU" : "AK-RAPPER48 AI";
+
+ const content = document.createElement("div");
+ content.textContent = text;
+
+ box.appendChild(label);
+ box.appendChild(content);
+ chat.appendChild(box);
+
+ chat.scrollTop = chat.scrollHeight;
+}
+
+async function sendMessage(){
+
+ const key = document.getElementById("apiKey").value.trim();
+ const prompt = document.getElementById("prompt").value.trim();
+ const model = document.getElementById("model").value;
+ const btn = document.getElementById("sendBtn");
+
+ if(!key){
+  status("Please enter your Groq API key");
+  return;
+ }
+
+ if(!prompt) return;
+
+ document.getElementById("prompt").value = "";
+
+ addMessage("user",prompt);
+
+ history.push({
+  role:"user",
+  content:prompt
+ });
+
+ btn.disabled = true;
+ btn.textContent = "WAIT...";
+ status("Connecting to Groq AI...");
+
+ try{
+
+  const response = await fetch(API_URL,{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "Authorization":"Bearer " + key
+   },
+   body:JSON.stringify({
+    model:model,
+    messages:[
+     {
+      role:"system",
+      content:
+      "You are AK-RAPPER48 STUDIO AI. " +
+      "Help users with writing, creativity, coding, " +
+      "music ideas and general questions. " +
+      "Reply in the language used by the user."
+     },
+     ...history
+    ],
+    temperature:0.7,
+    max_tokens:1500
+   })
+  });
+
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(
+    data.error?.message || "API request failed"
+   );
+  }
+
+  const answer =
+   data.choices?.[0]?.message?.content;
+
+  if(!answer){
+   throw new Error("No answer received");
+  }
+
+  history.push({
+   role:"assistant",
+   content:answer
+  });
+
+  lastAnswer = answer;
+
+  addMessage("ai",answer);
+  status("Connected successfully");
+
+ }catch(error){
+
+  history.pop();
+
+  addMessage("ai","Error: " + error.message);
+  status("Connection failed");
+
+ }finally{
+
+  btn.disabled = false;
+  btn.textContent = "SEND";
+
+ }
+}
+
+async function testConnection(){
+ document.getElementById("prompt").value =
+ "Reply only: AK-RAPPER48 AI connected successfully.";
+
+ await sendMessage();
+}
+
+function clearChat(){
+ history = [];
+ lastAnswer = "";
+
+ document.getElementById("chat").innerHTML =
+ '<div class="msg ai">New conversation started.</div>';
+
+ status("Chat cleared");
+}
+
+async function copyLast(){
+ if(!lastAnswer){
+  status("No answer to copy");
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(lastAnswer);
+  status("Answer copied");
+ }catch(error){
+  status("Copy not available in this browser");
+ }
+}
+
+function handleKey(event){
+ if(event.key === "Enter" && !event.shiftKey){
+  event.preventDefault();
+  sendMessage();
+ }
+}
+</script>
+
+</body>
+</html>
