@@ -1,92 +1,117 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AK-RAPPER48 STUDIO</title>
+<title>AK-RAPPER48 STUDIO - AI CEO Rehman Ali</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#020617;color:#fff;min-height:100vh;background-image:linear-gradient(135deg,#020617,#064e3b,#00ff88);background-size:cover}
-.top{padding:16px;text-align:center;background:rgba(0,0,0,.7);border-bottom:2px solid #00ff88}
-.top h1{color:#00ff88;font-size:26px}
-.ceo{margin:16px;display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.75);border:1px solid #00ff88;border-radius:16px;padding:14px}
-.avatar{width:65px;height:65px;border-radius:50%;background:linear-gradient(45deg,#00ff88,#00aaff);display:flex;align-items:center;justify-content:center;font-size:30px}
-.chatbox{margin:16px;background:#000;border:1px solid #00ff88;border-radius:16px;overflow:hidden}
-.head{background:#00ff88;color:#000;padding:12px;font-weight:bold;text-align:center}
-#chat{height:320px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:85%;padding:10px;border-radius:12px;font-size:14px;line-height:1.5}
-.user{background:#00ff88;color:#000;align-self:flex-end}
-.ai{background:#1e293b;align-self:flex-start}
-#box{display:flex;gap:8px;padding:10px;background:#111}
-input{flex:1;padding:11px;border-radius:20px;border:1px solid #00ff88;background:#000;color:#fff;outline:none}
-button{padding:11px 16px;border:none;border-radius:20px;background:#00ff88;font-weight:bold}
-.keybox{margin:16px;background:#111;border:1px solid #ffcc00;border-radius:12px;padding:12px;text-align:center}
-.keybox input{width:100%;margin-top:8px;padding:10px;border-radius:10px;border:1px solid #ffcc00;background:#000;color:#fff}
-.keybox button{margin-top:8px;width:100%;background:#ffcc00}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#020617;color:#fff;min-height:100vh;padding-bottom:30px}
+.top{background:#000;padding:18px;text-align:center;border-bottom:3px solid #00ff88}
+.top h1{color:#00ff88;font-size:28px}
+.top p{color:#ccc;font-size:13px;margin-top:5px}
+.ceo{margin:15px;background:#111;border:1px solid #00ff88;border-radius:15px;padding:15px;display:flex;gap:12px;align-items:center}
+.ceo .av{width:60px;height:60px;background:#00ff88;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px}
+.box{margin:15px;background:#000;border:1px solid #00ff88;border-radius:15px;overflow:hidden}
+.head{background:#00ff88;color:#000;padding:12px;text-align:center;font-weight:bold}
+#chat{height:350px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.m{padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.5;max-width:90%;word-wrap:break-word}
+.u{background:#00ff88;color:#000;align-self:flex-end}
+.a{background:#1e293b;align-self:flex-start;border:1px solid #333}
+.row{display:flex;gap:8px;padding:10px;background:#111}
+.row input{flex:1;padding:12px;border-radius:25px;border:1px solid #00ff88;background:#000;color:#fff;outline:none}
+.row button{padding:12px 18px;border-radius:25px;border:none;background:#00ff88;font-weight:bold}
+.keybox{margin:15px;background:#1a1000;border:1px solid #ffcc00;border-radius:15px;padding:14px}
+.keybox input{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #ffcc00;background:#000;color:#fff}
+.keybox button{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:none;background:#ffcc00;font-weight:bold}
+.footer{text-align:center;color:#888;font-size:12px;margin-top:20px}
 </style>
 </head>
 <body>
-<div class="top"><h1>👑 AK-RAPPER48 STUDIO</h1><p>AI CEO Rehman Ali</p></div>
-<div class="ceo"><div class="avatar">👑</div><div><h2>AI CEO - Rehman Ali</h2><p>Founder AK-RAPPER48 STUDIO<br>Har bande ka apna AI Agent</p></div></div>
+
+<div class="top">
+<h1>👑 AK-RAPPER48 STUDIO</h1>
+<p>AI CEO Rehman Ali | Har Bande Ka Apna AI Agent</p>
+</div>
+
+<div class="ceo">
+<div class="av">👑</div>
+<div><h2>Rehman Ali</h2><p>CEO & Founder - AK-RAPPER48 STUDIO<br>Game | Music | Coding | AI</p></div>
+</div>
 
 <div class="keybox" id="keybox">
-<b>🔑 Pehle API Key Dalo</b><br><small>Groq.com se nayi Key banao, yahan paste karo</small>
-<input id="keyInput" placeholder="gsk_... yahan paste karo">
-<button onclick="saveKey()">SAVE KEY & START AGENT</button>
+<b>🔑 STEP 1 - API KEY DALO</b><br>
+<small>console.groq.com se NAYI Key banao, yahan paste karo</small>
+<input id="k" type="password" placeholder="gsk_... yahan paste karo">
+<button onclick="saveK()">SAVE KEY</button>
 </div>
 
-<div class="chatbox">
-<div class="head">🤖 AK48 AI AGENT</div>
-<div id="chat"><div class="msg ai">Salam! Pehle upar Key dalo, phir main chalunga 🔥</div></div>
-<div id="box"><input id="inp" placeholder="Agent se baat karo..."><button onclick="send()">SEND</button></div>
+<div class="box">
+<div class="head">🤖 AK48 AI AGENT - ONLINE</div>
+<div id="chat">
+<div class="m a">Salam bhai! Main Rehman Ali ka AI Agent hun. Pehle upar Key dalo, phir baat karo 🔥</div>
 </div>
+<div class="row">
+<input id="inp" placeholder="Likho yahan...">
+<button onclick="send()">SEND</button>
+</div>
+</div>
+
+<div class="footer">© 2026 AK-RAPPER48 STUDIO | CEO Rehman Ali | Made in Pakistan 🇵🇰</div>
 
 <script>
-let API_KEY = localStorage.getItem("AK48_KEY") || "";
-if(API_KEY){ document.getElementById("keybox").style.display="none"; }
+let KEY = localStorage.getItem("AK48_KEY") || "";
+if(KEY){ document.getElementById("keybox").style.display = "none"; }
 
-function saveKey(){
-  let k = document.getElementById("keyInput").value.trim();
-  if(!k){ alert("Key dalo pehle!"); return; }
-  localStorage.setItem("AK48_KEY", k);
-  API_KEY = k;
-  document.getElementById("keybox").style.display="none";
-  alert("Key Save Ho Gayi! Ab chat karo");
+function saveK(){
+  let v = document.getElementById("k").value.trim();
+  if(v.length < 10){ alert("Sahi Key dalo!"); return; }
+  localStorage.setItem("AK48_KEY", v);
+  KEY = v;
+  document.getElementById("keybox").style.display = "none";
+  alert("Ho gaya! Ab chat karo");
 }
 
-let history = [{role:"system", content:"Tum AK-RAPPER48 STUDIO ke CEO Rehman Ali ke AI Agent ho. Roman Urdu me chhota, dostana jawab do."}];
+let msgs = [{role:"system", content:"You are AK48 AI Agent for AK-RAPPER48 STUDIO, CEO Rehman Ali. Answer in Roman Urdu, short, friendly, funny."}];
 
 async function send(){
-  if(!API_KEY){ alert("Pehle upar Key dalo!"); return; }
-  let inp=document.getElementById("inp");
-  let text=inp.value.trim(); if(!text) return;
-  let chat=document.getElementById("chat");
-  chat.innerHTML+=`<div class="msg user">${text}</div>`;
-  inp.value="";
-  chat.innerHTML+=`<div class="msg ai" id="t">Soch raha hun...</div>`;
-  chat.scrollTop=chat.scrollHeight;
-  history.push({role:"user",content:text});
+  if(!KEY){ alert("Pehle upar Key dalo!"); return; }
+  let inp = document.getElementById("inp");
+  let t = inp.value.trim();
+  if(!t) return;
+  let chat = document.getElementById("chat");
+  chat.innerHTML += '<div class="m u">'+t+'</div>';
+  inp.value = "";
+  chat.innerHTML += '<div class="m a" id="temp">Soch raha hun...</div>';
+  chat.scrollTop = chat.scrollHeight;
+  msgs.push({role:"user", content:t});
+
   try{
-    let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{
+    let r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method:"POST",
-      headers:{"Content-Type":"application/json","Authorization":"Bearer "+API_KEY},
-      body:JSON.stringify({model:"llama-3.1-8b-instant",messages:history,temperature:0.7,max_tokens:500})
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+KEY},
+      body: JSON.stringify({model:"llama-3.1-8b-instant", messages:msgs, temperature:0.7, max_tokens:600})
     });
-    let data=await res.json();
-    document.getElementById("t").remove();
-    if(data.error){ chat.innerHTML+=`<div class="msg ai">ERROR: ${data.error.message}<br><br>Key galat hai ya Model band hai. Nayi Key banao.</div>`; }
-    else{
-      let reply=data.choices[0].message.content;
-      chat.innerHTML+=`<div class="msg ai">${reply}</div>`;
-      history.push({role:"assistant",content:reply});
+    let d = await r.json();
+    document.getElementById("temp").remove();
+    if(d.error){
+      chat.innerHTML += '<div class="m a">ERROR: '+d.error.message+'<br><br>Key galat hai. Nayi Key banao aur dobara dalo.</div>';
+      localStorage.removeItem("AK48_KEY");
+      KEY = "";
+      document.getElementById("keybox").style.display = "block";
+    } else {
+      let ans = d.choices[0].message.content;
+      chat.innerHTML += '<div class="m a">'+ans+'</div>';
+      msgs.push({role:"assistant", content:ans});
     }
   }catch(e){
-    document.getElementById("t").remove();
-    chat.innerHTML+=`<div class="msg ai">Internet ya Key ka masla hai: ${e.message}</div>`;
+    document.getElementById("temp").remove();
+    chat.innerHTML += '<div class="m a">Net ka masla hai: '+e.message+'</div>';
   }
-  chat.scrollTop=chat.scrollHeight;
+  chat.scrollTop = chat.scrollHeight;
 }
-document.getElementById("inp").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+document.getElementById("inp").addEventListener("keydown", function(e){ if(e.key==="Enter") send(); });
 </script>
+
 </body>
 </html>
